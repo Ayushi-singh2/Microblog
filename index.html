@@ -1,0 +1,95 @@
+
+
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background: url('{{ url_for("static", filename="images/bg1.jpg") }}') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .fade-in {
+        animation: fadeIn 0.9s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #4e54c8, #8f94fb);
+        color: white;
+        border: none;
+        font-weight: 500;
+    }
+
+    .btn-gradient:hover {
+        opacity: 0.9;
+    }
+
+    .post-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        background-color: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .pagination-links a {
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: 500;
+        color: #4e54c8;
+    }
+
+    .pagination-links a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="container py-5 fade-in">
+    <h2 class="mb-4">Hi, <span class="text-primary">{{ current_user.username }}</span>!</h2>
+
+    {% if form %}
+    <form action="" method="post" class="mb-5">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.post.label(class="form-label") }}
+            {{ form.post(class="form-control", rows=4) }}
+            {% for error in form.post.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div>
+            {{ form.submit(class="btn btn-gradient") }}
+        </div>
+    </form>
+    {% endif %}
+
+    {% for post in posts %}
+    <div class="post-card fade-in">
+        {% include '_post.html' %}
+    </div>
+    {% endfor %}
+
+    <div class="pagination-links text-center mt-4">
+        {% if prev_url %}
+            <a href="{{ prev_url }}">Newer posts</a>
+        {% endif %}
+        {% if next_url %}
+            <a href="{{ next_url }}">Older posts</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

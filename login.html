@@ -1,0 +1,100 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background: url("{{ url_for('static', filename='images/night-bg.jpg') }}") no-repeat center center fixed;
+        background-size: cover;
+        overflow: hidden;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 40px 30px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: white;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .form-control,
+    .btn {
+        border-radius: 50px;
+    }
+
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+
+    .form-check-label {
+        color: #ddd;
+    }
+
+    .text-link {
+        color: #fff;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="glass-card">
+        <h2 class="text-center mb-4">Login</h2>
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.username(class="form-control", placeholder="Username") }}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small mt-1">[{{ error }}]</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.password(class="form-control", placeholder="Password") }}
+                {% for error in form.password.errors %}
+                    <div class="text-danger small mt-1">[{{ error }}]</div>
+                {% endfor %}
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                    {{ form.remember_me(class="form-check-input") }}
+                    {{ form.remember_me.label(class="form-check-label") }}
+                </div>
+               <div>
+                <p>Forgot Password?
+        <a href="{{ url_for('reset_password_request') }}">Click to Reset It</a></p>
+        </div>
+            </div>
+
+            <div class="d-grid">
+                {{ form.submit(class="btn btn-light fw-bold") }}
+            </div>
+
+            <p class="text-center mt-3 text-white">
+                Don’t have an account? <a href="{{ url_for('register') }}" class="text-link">Register</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

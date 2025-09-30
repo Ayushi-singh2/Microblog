@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background: url('{{ url_for("static", filename="images/bg2.jpg") }}') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .glass-form {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 2.5rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        color: #fff;
+    }
+
+    .glass-form h2 {
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: #fff;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+    }
+
+    .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 0 0.15rem rgba(255, 255, 255, 0.5);
+        color: #fff;
+    }
+
+    label {
+        margin-bottom: 0.3rem;
+        font-weight: 500;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: background 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+        background: linear-gradient(90deg, #5b6dec, #886bd6);
+    }
+
+    .fade-in {
+        animation: fadeInUp 0.9s ease-in-out;
+    }
+
+    @keyframes fadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container fade-in">
+    <div class="glass-form">
+        <h2>Edit Your Profile</h2>
+        <form action="" method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control", size=32) }}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-4">
+                {{ form.about_me.label(class="form-label") }}
+                {{ form.about_me(class="form-control", rows=4) }}
+                {% for error in form.about_me.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center">
+                {{ form.submit(class="btn btn-gradient") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
